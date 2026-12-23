@@ -11,7 +11,7 @@ const sharp = require('sharp');
 const out = import.meta.dirname;
 
 const name = 'Bernardo Severo';
-const role = 'Product engineer working with React, Go, and Python';
+const role = 'Product engineer with 7+ years of experience';
 const buttons = { resume: 'Resume', projects: 'Projects', blog: 'Blog', linkedin: 'LinkedIn' };
 
 // Plays once and stays under 5 seconds, so it needs no pause control (WCAG 2.2.2).
