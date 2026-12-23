@@ -1,6 +1,6 @@
 <a href="https://bernardosevero.dev/"><picture><source media="(max-width: 600px)" srcset="assets/hero-phone.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-still.webp"><img src="assets/hero.webp" width="846" alt="Bernardo Severo, product engineer working with React, Go, and Python. Visit bernardosevero.dev."></picture></a>
 
-<p>
+<p align="center">
 <a href="https://bernardosevero.dev/about/"><img src="assets/button-resume.png" width="132" height="44" alt="Resume"></a>
 <a href="https://bernardosevero.dev/projects/"><img src="assets/button-projects.png" width="132" height="44" alt="Projects"></a>
 <a href="https://bernardosevero.dev/posts/"><img src="assets/button-blog.png" width="132" height="44" alt="Blog"></a>
