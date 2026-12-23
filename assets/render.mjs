@@ -32,7 +32,10 @@ const css = `
 body { background: transparent; }
 .hero { position: relative; display: grid; place-items: center; overflow: hidden; border-radius: 6px;
   background: url(${village}); }
-#hero { width: 846px; height: 180px; background-size: 846px auto; background-position: 0 -110px; }
+#hero { width: 846px; height: 124px; background-size: 846px auto; background-position: 0 -135px; }
+#hero .sign { padding: 6px; }
+#hero .paper { padding: 3px 24px 6px; font-size: 23px; }
+#hero .paper b { font-size: 34px; }
 #hero-phone { width: 340px; height: 168px; background-size: 700px auto; background-position: -170px -70px; }
 .fly { position: absolute; width: 4px; height: 4px; background: #fff0a0; box-shadow: 0 0 6px 2px #f8c454aa; }
 .sign { padding: 9px; background: linear-gradient(#845333, #704126 60%, #59321f); border: 3px solid #321b10;
@@ -75,7 +78,7 @@ try {
         document.querySelectorAll('.fly').forEach((fly, i) => {
           const side = i % 2 === 0 ? 24 + i * 14 : 846 - 10 - i * 18;
           fly.style.left = `${Math.round(side + Math.sin(frame / 7 + i * 2) * 14)}px`;
-          fly.style.top = `${Math.round(30 + ((i * 47) % 110) + Math.cos(frame / 5 + i) * 10)}px`;
+          fly.style.top = `${Math.round(20 + ((i * 47) % 80) + Math.cos(frame / 5 + i) * 10)}px`;
         });
         document.querySelectorAll('.char').forEach((c, i) => c.classList.toggle('hidden', i >= frame * charsPerFrame));
       },
