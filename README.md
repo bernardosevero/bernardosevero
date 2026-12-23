@@ -7,7 +7,7 @@
 <a href="https://www.linkedin.com/in/bernardosevero/"><img src="assets/button-linkedin.png" width="132" height="44" alt="LinkedIn"></a>
 </p>
 
-I'm a product engineer from Brazil with 7+ years of experience in React, Go, and Python. I work at **SAP Concur**, where I build internal tools and AI features. My [resume](https://bernardosevero.dev/about/) covers the work and its results.
+I work at **SAP Concur**, where I build internal tools and AI features. My [resume](https://bernardosevero.dev/about/) covers the work and its results.
 
 ## Projects
 
@@ -17,15 +17,6 @@ I'm a product engineer from Brazil with 7+ years of experience in React, Go, and
 - **[Full-stack courses at Alura](https://www.alura.com.br/formacao-full-stack-react-node-js)** teach React and Node.js to beginners, in Portuguese. They have reached 12,300+ students, with an average rating of 9.2/10.
 
 ## Ask your AI about me
+Connect any client to `https://mcp.bernardosevero.dev/mcp` with the [setup guide](https://bernardosevero.dev/mcp/)
 
-My site has a read-only MCP server, so an AI assistant can answer questions about my work. Connect any client to `https://mcp.bernardosevero.dev/mcp` with the [setup guide](https://bernardosevero.dev/mcp/), or add it to Claude Code:
-
-```sh
-claude mcp add --transport http bernardosevero https://mcp.bernardosevero.dev/mcp
-```
-
-## Outside work
-
-I play RPGs, study Greek mythology, and keep a [list of the books I read](https://bernardosevero.dev/reading/).
-
-The best way to reach me is on [LinkedIn](https://www.linkedin.com/in/bernardosevero/).
+Let's connect on [LinkedIn](https://www.linkedin.com/in/bernardosevero/).
