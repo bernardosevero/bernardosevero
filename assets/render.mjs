@@ -1,4 +1,4 @@
-// Redraws the README art from the website's own images and fonts.
+// Redraws the README art from the website's own village image and fonts.
 // Usage: node assets/render.mjs <path to a bernardosevero.dev checkout with npm ci done>
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
@@ -10,86 +10,76 @@ const { chromium } = require('playwright');
 const sharp = require('sharp');
 const out = import.meta.dirname;
 
-const greeting = "Welcome, traveler! I'm Bernardo.";
-const intro = 'A product engineer from Brazil, building with AI, the web, and real people in mind.';
-const prompt = 'Where would you like to go?';
-const buttons = { resume: 'Resume', projects: 'Projects', blog: 'Blog', books: 'Books', mcp: 'Ask your AI' };
+const name = 'Bernardo Severo';
+const role = 'Product engineer working with React, Go, and Python';
+const buttons = { resume: 'Resume', projects: 'Projects', blog: 'Blog', linkedin: 'LinkedIn' };
 
+// Plays once and stays under 5 seconds, so it needs no pause control (WCAG 2.2.2).
 const frameMs = 125;
-const frameCount = 112;
-const charsPerFrame = 4;
+const frameCount = 36;
+const charsPerFrame = 2;
 
 const uri = async (file, type) =>
   `data:${type};base64,${(await readFile(path.join(site, file))).toString('base64')}`;
-const [village, wizard, tiny5, vt323] = await Promise.all([
+const [village, vt323] = await Promise.all([
   uri('public/images/village.webp', 'image/webp'),
-  uri('src/assets/bernardo-wizard.png', 'image/png'),
-  uri('node_modules/@fontsource/tiny5/files/tiny5-latin-700-normal.woff2', 'font/woff2'),
   uri('node_modules/@fontsource/vt323/files/vt323-latin-400-normal.woff2', 'font/woff2'),
 ]);
 
 const css = `
-@font-face { font-family: Tiny5; font-weight: 700; src: url(${tiny5}); }
 @font-face { font-family: VT323; src: url(${vt323}); }
 * { box-sizing: border-box; margin: 0; }
 body { background: transparent; }
-#hero { position: relative; width: 830px; height: 400px; overflow: hidden; border-radius: 6px;
-  background: url(${village}) 0 -20px / 830px auto; }
-.fly { position: absolute; width: 6px; height: 6px; background: #fff0a0; box-shadow: 0 0 8px 3px #f8c454aa; }
-.box { position: absolute; left: 14px; right: 14px; bottom: 14px; height: 216px; padding: 14px;
-  background: linear-gradient(#845333, #704126 60%, #59321f); border: 3px solid #321b10;
-  box-shadow: inset 0 3px #ab794c, inset 3px 0 #a06b3f, inset -3px -3px #241910, 0 5px 0 #2a201b; display: flex; gap: 14px; }
-.name { position: absolute; top: -26px; left: 14px; padding: 3px 16px 5px; font: 700 23px Tiny5; color: #fff0cb;
-  text-transform: uppercase; background: #2e704d; border: 3px solid #173e2d; box-shadow: inset 0 3px #9ec578; }
-.box img { width: 182px; height: 182px; border: 3px solid #321b10; outline: 2px solid #f8c454; outline-offset: -5px; }
-.text { position: relative; flex: 1; padding: 10px 20px; font: 28px/1.08 VT323; color: #301a0d;
-  background: #ecd59c; border: 3px solid #f9e5b1; outline: 3px solid #321b10; }
-.text p + p { margin-top: 9px; }
-.text p:first-child { font-size: 34px; }
+.hero { position: relative; display: grid; place-items: center; overflow: hidden; border-radius: 6px;
+  background: url(${village}); }
+#hero { width: 846px; height: 180px; background-size: 846px auto; background-position: 0 -110px; }
+#hero-phone { width: 340px; height: 168px; background-size: 700px auto; background-position: -170px -70px; }
+.fly { position: absolute; width: 4px; height: 4px; background: #fff0a0; box-shadow: 0 0 6px 2px #f8c454aa; }
+.sign { padding: 9px; background: linear-gradient(#845333, #704126 60%, #59321f); border: 3px solid #321b10;
+  box-shadow: inset 0 3px #ab794c, inset 3px 0 #a06b3f, inset -3px -3px #241910; }
+.paper { padding: 8px 26px 11px; font: 26px/1.1 VT323; text-align: center; color: #301a0d; background: #ecd59c;
+  border: 2px solid #f9e5b1; outline: 2px solid #321b10; }
+.paper b { display: block; font-size: 40px; font-weight: 400; }
+#hero-phone .paper { width: 270px; padding: 6px 12px 9px; font-size: 22px; text-wrap: balance; }
+#hero-phone .paper b { font-size: 32px; }
 .hidden { visibility: hidden; }
-#arrow { position: absolute; right: 18px; bottom: 10px; width: 0; border: 9px solid transparent; border-top: 11px solid #704129; border-bottom: 0; }
-.button { display: inline-block; width: 158px; height: 52px; font: 27px/43px VT323; text-align: center; color: #fff0cb;
-  text-shadow: 2px 2px #173e2d; background: #2e704d; border: 3px solid #173e2d; box-shadow: inset 0 3px #9ec578, inset 3px 0 #429365, inset -3px -3px #1f5239; }`;
+.button { display: inline-block; width: 132px; height: 44px; font: 24px/36px VT323; text-align: center; color: #fff0cb;
+  text-shadow: 2px 2px #173e2d; background: #2e704d; border: 3px solid #173e2d;
+  box-shadow: inset 0 3px #9ec578, inset 3px 0 #429365, inset -3px -3px #1f5239; }
+#resume { color: #301a0d; text-shadow: none; background: #f8c454; border-color: #5a3a12;
+  box-shadow: inset 0 3px #fff0a0, inset 3px 0 #fbd777, inset -3px -3px #b58242; }`;
 
-const letters = (text) => [...text].map((c) => `<span class="char">${c}</span>`).join('');
+const letters = [...role].map((c) => `<span class="char">${c}</span>`).join('');
+const sign = (text) => `<div class="sign"><div class="paper"><b>${name}</b>${text}</div></div>`;
 const html = `<style>${css}</style>
-<div id="hero">${'<i class="fly"></i>'.repeat(9)}
-  <div class="box"><div class="name">Bernardo</div><img src="${wizard}">
-    <div class="text">${[greeting, intro, prompt].map((t) => `<p>${letters(t)}</p>`).join('')}<i id="arrow"></i></div>
-  </div>
-</div>
+<div class="hero" id="hero">${'<i class="fly"></i>'.repeat(6)}${sign(letters)}</div>
+<div class="hero" id="hero-phone">${sign(role)}</div>
 ${Object.entries(buttons).map(([id, label]) => `<div class="button" id="${id}">${label}</div>`).join('')}`;
 
 const browser = await chromium.launch();
 try {
-  const page = await browser.newPage({ viewport: { width: 860, height: 700 }, deviceScaleFactor: 2 });
+  const page = await browser.newPage({ viewport: { width: 880, height: 600 }, deviceScaleFactor: 2 });
   await page.setContent(html);
-  await page.evaluate(() => Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.decode())]));
+  await page.evaluate(() => document.fonts.ready);
 
-  const overflows = await page.evaluate(() => {
-    const box = document.querySelector('.text');
-    return box.scrollHeight > box.clientHeight;
-  });
-  if (overflows) throw new Error('The dialogue text does not fit its box; shorten it.');
+  const overflowing = await page.evaluate(() =>
+    [...document.querySelectorAll('.hero, .button')].filter(
+      (box) => box.scrollHeight > box.clientHeight || box.scrollWidth > box.clientWidth,
+    ).map((box) => box.id),
+  );
+  if (overflowing.length > 0) throw new Error(`Text does not fit: ${overflowing.join(', ')}`);
 
-  // Every motion repeats a whole number of times per loop, so the last frame meets the first.
   const draw = (frame) =>
     page.evaluate(
-      ({ frame, frameCount, charsPerFrame }) => {
-        const turn = (frame / frameCount) * Math.PI * 2;
+      ({ frame, charsPerFrame }) => {
         document.querySelectorAll('.fly').forEach((fly, i) => {
-          fly.style.left = `${Math.round((40 + i * 92 + Math.sin(turn + i * 2) * 26) / 2) * 2}px`;
-          fly.style.top = `${Math.round((30 + ((i * 47) % 100) + Math.cos(turn * 2 + i) * 12) / 2) * 2}px`;
-          fly.style.opacity = Math.sin(turn * 3 + i * 1.7) > -0.2 ? '1' : '0';
+          const side = i % 2 === 0 ? 24 + i * 14 : 846 - 10 - i * 18;
+          fly.style.left = `${Math.round(side + Math.sin(frame / 7 + i * 2) * 14)}px`;
+          fly.style.top = `${Math.round(30 + ((i * 47) % 110) + Math.cos(frame / 5 + i) * 10)}px`;
         });
-        const chars = document.querySelectorAll('.char');
-        const typed = frame * charsPerFrame;
-        chars.forEach((c, i) => c.classList.toggle('hidden', i >= typed));
-        const arrow = document.querySelector('#arrow');
-        arrow.classList.toggle('hidden', typed < chars.length);
-        arrow.style.marginBottom = frame % 8 < 4 ? '0' : '4px';
+        document.querySelectorAll('.char').forEach((c, i) => c.classList.toggle('hidden', i >= frame * charsPerFrame));
       },
-      { frame, frameCount, charsPerFrame },
+      { frame, charsPerFrame },
     );
 
   const hero = page.locator('#hero');
@@ -99,13 +89,15 @@ try {
     frames.push(await hero.screenshot({ omitBackground: true }));
   }
   const animation = await sharp(frames, { join: { animated: true }, limitInputPixels: false })
-    .webp({ quality: 80, effort: 3, loop: 0, delay: frames.map(() => frameMs) })
+    .webp({ quality: 78, effort: 4, loop: 1, delay: frames.map(() => frameMs) })
     .toFile(path.join(out, 'hero.webp'));
-  await sharp(frames.at(-1)).webp({ quality: 88 }).toFile(path.join(out, 'hero-still.webp'));
+  await sharp(frames.at(-1)).webp({ quality: 85 }).toFile(path.join(out, 'hero-still.webp'));
+  const phone = await page.locator('#hero-phone').screenshot({ omitBackground: true });
+  await sharp(phone).webp({ quality: 85 }).toFile(path.join(out, 'hero-phone.webp'));
   for (const id of Object.keys(buttons)) {
     await page.locator(`#${id}`).screenshot({ path: path.join(out, `button-${id}.png`) });
   }
-  console.log(`hero.webp: ${(animation.size / 1e6).toFixed(2)} MB`);
+  console.log(`hero.webp: ${Math.round(animation.size / 1000)} KB`);
 } finally {
   await browser.close();
 }
